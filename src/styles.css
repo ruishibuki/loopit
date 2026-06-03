@@ -1,0 +1,2842 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #050b12;
+  color: #f5f7ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@property --rate {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 52% -10%, rgba(128, 77, 255, 0.22), transparent 28rem),
+    radial-gradient(circle at 0% 20%, rgba(31, 111, 159, 0.14), transparent 22rem),
+    linear-gradient(160deg, #07111a 0%, #0b1119 48%, #05090f 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: min(100%, 720px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.phoneShell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(12, 22, 33, 0.96), rgba(9, 15, 24, 0.98)),
+    #090f18;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.phoneShell::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(circle at 50% 3%, rgba(124, 79, 255, 0.2), transparent 16rem),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03), transparent 30%, transparent 70%, rgba(255, 255, 255, 0.02));
+}
+
+.appHeader,
+main,
+.bottomNav,
+.fab {
+  position: relative;
+  z-index: 1;
+}
+
+.appHeader {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  min-height: 58px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.titleButton,
+.navIcon,
+.textButton,
+.ghostButton,
+.primaryButton,
+.dangerButton,
+.iconButton,
+.presetRow,
+.panelHeader.asButton {
+  border: 0;
+  color: inherit;
+}
+
+.titleButton {
+  background: transparent;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.navIcon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: transparent;
+  color: #eef2ff;
+  font-size: 1.35rem;
+}
+
+.ghostSlot {
+  pointer-events: none;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 138px;
+}
+
+.screen {
+  display: grid;
+  gap: 12px;
+  animation: screenIn 240ms var(--motion-ease);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.segmented button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #8f98aa;
+  font-weight: 800;
+  transition:
+    background 200ms var(--motion-ease),
+    color 200ms var(--motion-ease),
+    box-shadow 200ms var(--motion-ease),
+    transform 200ms var(--motion-ease);
+}
+
+.segmented button.active {
+  background: linear-gradient(180deg, #8d52ff, #682ed4);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(116, 55, 239, 0.32);
+  transform: translateY(-1px);
+}
+
+.homeTabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.homeTabs button {
+  min-width: 0;
+  padding: 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.summaryCard,
+.taskCard,
+.panel,
+.formPanel,
+.completedBox,
+.presetRow,
+.emptyState,
+.detailGroup {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025)),
+    rgba(20, 29, 41, 0.92);
+}
+
+.summaryCard {
+  display: grid;
+  grid-template-columns: 34px 1fr 72px;
+  gap: 10px;
+  align-items: center;
+  min-height: 82px;
+  padding: 14px;
+  animation: cardIn 220ms var(--motion-ease);
+}
+
+.summaryCard strong,
+.summaryCard small,
+.taskMain strong,
+.taskMain small {
+  display: block;
+}
+
+.summaryCard small,
+.taskMain small,
+.doneItem small,
+.muted,
+.detailTop small,
+.panelHeader small,
+.sectionLabel,
+.toggleField small {
+  color: #9aa7b8;
+}
+
+.shieldIcon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid #dce7ff;
+  border-radius: 50%;
+  color: #dce7ff;
+}
+
+.progressRing {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #172131 58%, transparent 59%),
+    conic-gradient(#8f4cff var(--rate), rgba(255, 255, 255, 0.12) 0);
+  color: #fff;
+  font-weight: 900;
+  transition: --rate 420ms var(--motion-ease);
+}
+
+.allDoneMessage {
+  border: 1px solid rgba(169, 112, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(143, 76, 255, 0.13);
+  color: #f0e8ff;
+  font-weight: 900;
+  padding: 12px 14px;
+  animation: cardIn 220ms var(--motion-ease);
+}
+
+.gameAccordionStack {
+  display: grid;
+  gap: 12px;
+}
+
+.gameAccordion {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03)),
+    rgba(20, 29, 41, 0.94);
+  animation: cardIn 220ms var(--motion-ease);
+  transition:
+    border-color 200ms var(--motion-ease),
+    background 200ms var(--motion-ease);
+}
+
+.gameAccordionHeader {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 78px;
+  padding: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gameAccordionHeader::-webkit-details-marker {
+  display: none;
+}
+
+.gameHeaderText h2 {
+  margin: 0 0 4px;
+  font-size: 1.22rem;
+  letter-spacing: 0;
+}
+
+.gameHeaderText small {
+  color: #a970ff;
+  font-weight: 800;
+}
+
+.gameProgressText strong {
+  color: #eef2ff;
+  font-size: 1.05rem;
+}
+
+.miniProgressRing {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #172131 58%, transparent 59%),
+    conic-gradient(#9a5cff var(--rate), rgba(255, 255, 255, 0.11) 0);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 900;
+  transition: --rate 420ms var(--motion-ease);
+}
+
+.accordionChevron {
+  color: #eef2ff;
+  font-size: 1.25rem;
+  transition: transform 120ms ease;
+}
+
+.gameAccordion[open] .accordionChevron {
+  transform: rotate(180deg);
+}
+
+.gameAccordionBody {
+  display: grid;
+  gap: 10px;
+  padding: 0 12px 12px;
+  animation: accordionBodyIn 220ms var(--motion-ease);
+}
+
+.homeTaskRows {
+  display: grid;
+  gap: 8px;
+}
+
+.homeTaskRow {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #f5f7ff;
+  padding: 0 14px;
+  text-align: left;
+  animation: taskRowIn 200ms var(--motion-ease);
+  transition:
+    opacity 180ms var(--motion-ease),
+    transform 180ms var(--motion-ease),
+    border-color 180ms var(--motion-ease),
+    background 180ms var(--motion-ease);
+}
+
+.homeTaskRow.celebrating,
+.homeTaskRow.leaving {
+  pointer-events: none;
+  border-color: rgba(169, 112, 255, 0.34);
+  background: rgba(143, 76, 255, 0.12);
+}
+
+.homeTaskRow.leaving {
+  animation: taskCompleteOut 460ms var(--motion-ease) forwards;
+}
+
+.homeTaskRow.celebrating .checkOrb,
+.homeTaskRow.leaving .checkOrb {
+  animation: checkComplete 340ms var(--motion-ease) forwards;
+  border-color: #a970ff !important;
+  background: linear-gradient(180deg, #9a5cff, #6b2bd7);
+  box-shadow:
+    0 0 0 6px rgba(143, 76, 255, 0.12),
+    0 0 18px rgba(169, 112, 255, 0.7);
+}
+
+.homeTaskRow.celebrating .checkOrb::after,
+.homeTaskRow.leaving .checkOrb::after {
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: transparent;
+  transform: rotate(45deg);
+}
+
+.homeTaskRow.celebrating .homeTaskCheckButton::before {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c69bff;
+  box-shadow:
+    -16px -9px 0 -2px rgba(255, 255, 255, 0.9),
+    15px 8px 0 -2px rgba(198, 155, 255, 0.92),
+    0 0 18px rgba(169, 112, 255, 0.7);
+  content: "";
+  animation: inlineCompletionSpark 700ms var(--motion-ease) forwards;
+}
+
+.homeTaskCheckButton,
+.homeTaskDetailButton {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.homeTaskCheckButton {
+  position: relative;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  margin-left: -12px;
+}
+
+.homeTaskCheckButton:active .checkOrb {
+  transform: scale(0.86);
+}
+
+.homeTaskDetailButton {
+  display: block;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 0;
+  text-align: left;
+}
+
+.homeTaskDetailButton:disabled,
+.homeTaskCheckButton:disabled {
+  cursor: default;
+}
+
+.homeTaskDetailButton strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+
+.homeTaskDetailButton small {
+  display: block;
+  color: #9aa7b8;
+  font-size: 0.78rem;
+  margin-top: 3px;
+}
+
+.homeCompletedBox {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0 12px 8px;
+  transition: background 180ms var(--motion-ease);
+}
+
+.homeCompletedBox summary {
+  min-height: 46px;
+  padding-top: 13px;
+  color: #a970ff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.homeDoneRows {
+  display: grid;
+  gap: 6px;
+  animation: accordionBodyIn 200ms var(--motion-ease);
+}
+
+.homeDoneRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: #aab4c5;
+  padding: 8px 0;
+  text-align: left;
+}
+
+.homeDoneRow strong {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.doneCheckOrb {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #9a5cff, #6b2bd7);
+  box-shadow: 0 0 0 1px rgba(169, 112, 255, 0.5);
+}
+
+.doneCheckOrb::after {
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.taskDetailModal {
+  border-radius: 18px 18px 0 0;
+}
+
+.taskDetailBody {
+  display: grid;
+  gap: 12px;
+  padding: 12px 16px 18px;
+}
+
+.taskDetailBody h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.detailInfoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.taskList,
+.presetStack,
+.categoryStack,
+.settingsGroup {
+  display: grid;
+  gap: 10px;
+}
+
+.compactList {
+  gap: 0;
+}
+
+.compactList .taskCard {
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.compactList .taskCard + .taskCard {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.taskCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 10px;
+}
+
+.taskMain {
+  display: flex;
+  min-width: 0;
+  gap: 10px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.taskMain:disabled {
+  cursor: default;
+}
+
+.taskMain strong {
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.checkOrb {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 1.5px solid #78869a;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.checkOrb::after {
+  position: absolute;
+  inset: 3px;
+  border-radius: 2px;
+  background: transparent;
+  content: "";
+}
+
+.taskMain:hover .checkOrb::after {
+  background: #8f4cff;
+}
+
+.resetBadge {
+  min-width: 44px;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.toneDaily {
+  color: #ffd64d;
+}
+
+.toneWeekly {
+  color: #5aa7ff;
+}
+
+.toneBiweekly {
+  color: #b36cff;
+}
+
+.toneMonthly {
+  color: #ff8fa3;
+}
+
+.toneSeason {
+  color: #65d66e;
+}
+
+.toneManual {
+  color: #d8dde9;
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.panelHeader {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+}
+
+.panelHeader.asButton {
+  width: 100%;
+  background: transparent;
+  text-align: left;
+}
+
+.panelHeader h2,
+.detailTop h1,
+.screenTitle h1,
+.categoryGroup h3 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.panelHeader h2 {
+  font-size: 1.05rem;
+}
+
+.gameIcon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.28), transparent 0.55rem),
+    linear-gradient(145deg, color-mix(in srgb, var(--game-color) 50%, #7d55ff), #151d2c 76%);
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.gameIcon.large {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.chevron,
+.handle {
+  color: #9aa7b8;
+  font-size: 1.25rem;
+}
+
+.categoryGroup {
+  display: grid;
+}
+
+.categoryHeader,
+.detailGroupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 2px;
+}
+
+.categoryGroup h3,
+.detailGroupHeader span {
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.detailTop {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 4px 2px 8px;
+}
+
+.detailTop h1 {
+  font-size: 1.15rem;
+}
+
+.detailGroup {
+  overflow: hidden;
+}
+
+.screenTitle {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.screenTitle h1 {
+  font-size: 1.05rem;
+}
+
+.sectionLabel {
+  margin: 6px 0 -4px;
+  font-size: 0.8rem;
+}
+
+.presetSwitchList {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.presetRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 60px;
+  padding: 10px 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025)),
+    rgba(20, 29, 41, 0.92);
+  text-align: left;
+}
+
+.presetRow.slim {
+  grid-template-columns: auto 1fr auto auto;
+}
+
+.switch {
+  position: relative;
+  width: 38px;
+  height: 24px;
+  border-radius: 999px;
+  background: #516070;
+}
+
+.switch::after {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+
+.switch.on {
+  background: linear-gradient(180deg, #9455ff, #682ed4);
+}
+
+.switch.on::after {
+  right: 4px;
+  left: auto;
+}
+
+.completedBox {
+  padding: 0 10px 10px;
+}
+
+.completedBox summary {
+  min-height: 42px;
+  padding-top: 12px;
+  color: #a970ff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.doneList {
+  display: grid;
+  gap: 8px;
+}
+
+.doneItem {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.doneButtonItem {
+  width: 100%;
+  align-items: center;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  background: transparent;
+  color: #aab4c5;
+  text-align: left;
+}
+
+.formPanel {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.formPanel label {
+  display: grid;
+  gap: 7px;
+  color: #dce4f1;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.formPanel input,
+.formPanel select,
+.formPanel textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(9, 15, 24, 0.74);
+  color: #fff;
+  padding: 10px 11px;
+  outline: none;
+}
+
+.formPanel input:focus,
+.formPanel select:focus,
+.formPanel textarea:focus {
+  border-color: rgba(143, 76, 255, 0.74);
+  box-shadow: 0 0 0 3px rgba(143, 76, 255, 0.14);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  min-height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0 10px;
+  font-weight: 900;
+}
+
+.chip.active {
+  background: rgba(143, 76, 255, 0.24);
+}
+
+.colorSwatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+
+.colorField {
+  gap: 10px !important;
+}
+
+.selectedColorText {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cfd8e8;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+}
+
+.selectedColorDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.colorSwatch,
+.colorPickerSwatch {
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.colorSwatch.active,
+.colorPickerSwatch:focus-within {
+  border-color: #fff;
+  box-shadow:
+    0 0 0 3px rgba(143, 76, 255, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.colorPickerSwatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.colorPickerSwatch::after {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  content: "+";
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.colorPickerSwatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.formDivider {
+  height: 1px;
+  margin: 2px 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.advancedPanel {
+  display: grid;
+  gap: 12px;
+}
+
+.advancedPanel summary {
+  min-height: 38px;
+  color: #dce4f1;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.advancedPanel[open] {
+  gap: 12px;
+}
+
+.advancedPanel label {
+  margin-top: 8px;
+}
+
+.toggleField {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggleField.standalone {
+  min-height: 46px;
+  padding: 0 2px;
+  color: #dce4f1;
+  font-weight: 800;
+}
+
+.toggleField input {
+  width: 22px;
+  height: 22px;
+  accent-color: #8f4cff;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.iconButton,
+.ghostButton,
+.dangerButton,
+.primaryButton,
+.textButton {
+  min-height: 36px;
+  border-radius: 8px;
+  font-weight: 900;
+}
+
+.iconButton,
+.ghostButton {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.iconButton {
+  width: 34px;
+}
+
+.detailTaskActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.editIconButton {
+  color: #dce4f1;
+  font-size: 1.05rem;
+}
+
+.visibilityButton {
+  min-height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(143, 76, 255, 0.14);
+  color: #b989ff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 0 9px;
+}
+
+.hiddenTaskGroup {
+  border-color: rgba(169, 112, 255, 0.18);
+}
+
+.hiddenTaskCard .taskMain strong,
+.hiddenTaskCard .taskMain small {
+  color: #7f899b;
+}
+
+.hiddenTaskCard .checkOrb {
+  border-color: #5b6575 !important;
+  opacity: 0.7;
+}
+
+.primaryButton {
+  border: 0;
+  background: linear-gradient(180deg, #9455ff, #682ed4);
+  color: #fff;
+  padding: 0 14px;
+}
+
+.dangerButton {
+  border: 0;
+  background: rgba(255, 76, 96, 0.12);
+  color: #ff6678;
+  padding: 0 14px;
+}
+
+.ghostButton {
+  padding: 0 14px;
+}
+
+.textButton {
+  background: transparent;
+  color: #a970ff;
+  padding: 0 4px;
+}
+
+.rowButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hiddenFileInput {
+  display: none;
+}
+
+.simpleSettings {
+  display: grid;
+  gap: 14px;
+}
+
+.settingsSection {
+  display: grid;
+  gap: 8px;
+}
+
+.settingsListItem {
+  display: grid;
+  gap: 10px;
+}
+
+.settingsListItem > span {
+  color: #dce4f1;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.settingsSegmented {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.settingsNavButton {
+  min-height: 46px;
+  padding: 0 10px;
+}
+
+.settingsNavButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.onboardingShell {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.onboardingScreen {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  min-height: 100dvh;
+  padding-bottom: 24px;
+}
+
+.onboardingHero,
+.onboardingPanel,
+.onboardingActions {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(143, 76, 255, 0.18), transparent 14rem),
+    rgba(255, 255, 255, 0.055);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+}
+
+.onboardingHero {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+}
+
+.onboardingHero h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 7vw, 2.2rem);
+}
+
+.onboardingHero p:not(.sectionLabel) {
+  margin: 0;
+  color: #b8c2d1;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.onboardingPanel {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.onboardingNote {
+  margin: -2px 0 2px;
+  color: #99a4b7;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.starterPresetList {
+  display: grid;
+  gap: 10px;
+}
+
+.starterPresetCard {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(10, 16, 26, 0.62);
+  color: #f6f8ff;
+  padding: 10px;
+  text-align: left;
+  transition:
+    border-color 180ms var(--motion-ease),
+    background 180ms var(--motion-ease),
+    transform 180ms var(--motion-ease);
+}
+
+.starterPresetCard.selected {
+  border-color: rgba(169, 112, 255, 0.7);
+  background:
+    radial-gradient(circle at 92% 0%, rgba(169, 112, 255, 0.24), transparent 8rem),
+    rgba(143, 76, 255, 0.13);
+}
+
+.starterPresetCard:active {
+  transform: scale(0.99);
+}
+
+.starterPresetCard strong,
+.starterPresetCard small {
+  display: block;
+}
+
+.starterPresetCard strong {
+  font-size: 0.98rem;
+}
+
+.starterPresetCard small {
+  margin-top: 3px;
+  color: #aeb8ca;
+  font-size: 0.76rem;
+}
+
+.onboardingActions {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.onboardingActions > span {
+  color: #8995a8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.settingsBlock {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 12px;
+}
+
+.settingsBlock > strong {
+  color: #eef2ff;
+  font-size: 0.9rem;
+}
+
+.backupPanel .settingsBlock:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.backupCodeArea {
+  min-height: 112px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.backupMetaGrid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 12px;
+  color: #aeb8ca;
+  font-size: 0.86rem;
+}
+
+.backupMetaGrid strong {
+  color: #f7f8ff;
+  text-align: right;
+}
+
+.confirmDialog {
+  width: min(calc(100% - 28px), 420px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(143, 76, 255, 0.22), transparent 16rem),
+    linear-gradient(180deg, #172132, #0b111b);
+  padding: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+  animation: modalIn 230ms var(--motion-ease);
+}
+
+.confirmDialog h2,
+.confirmDialog p {
+  margin: 0;
+}
+
+.confirmDialog h2 {
+  font-size: 1.02rem;
+}
+
+.confirmDialog p {
+  color: #aeb8ca;
+  font-size: 0.88rem;
+}
+
+.changelogEntry {
+  display: grid;
+  gap: 4px;
+  color: #c7d0df;
+}
+
+.changelogEntry span {
+  color: #a970ff;
+  font-weight: 900;
+}
+
+.changelogEntry ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contactLinks a {
+  min-height: 34px;
+  border-radius: 8px;
+  background: rgba(143, 76, 255, 0.14);
+  color: #c39bff;
+  font-weight: 900;
+  padding: 7px 11px;
+  text-decoration: none;
+}
+
+body.overlayBody {
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+.overlayPage {
+  width: min(600px, 100vw);
+  min-height: 100vh;
+  padding: 12px;
+  overflow: visible;
+  background: transparent;
+  color: #f8fbff;
+}
+
+.overlayStack {
+  display: grid;
+  gap: 10px;
+}
+
+.overlayWidget {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(19, 27, 40, 0.92), rgba(8, 13, 22, 0.82)),
+    rgba(9, 14, 23, 0.78);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 16px;
+  backdrop-filter: blur(12px);
+  animation: cardIn 240ms var(--motion-ease);
+}
+
+.overlayLight .overlayWidget {
+  border-color: rgba(25, 31, 45, 0.14);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(236, 240, 248, 0.82)),
+    rgba(255, 255, 255, 0.7);
+  color: #121826;
+}
+
+.overlayWidgetHeader {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.overlayWidgetHeader h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  line-height: 1.1;
+}
+
+.overlayWidgetHeader p {
+  margin: 6px 0 0;
+  color: #b7c0d2;
+  font-weight: 800;
+}
+
+.overlayLight .overlayWidgetHeader p {
+  color: #566071;
+}
+
+.overlayMetrics {
+  display: grid;
+  gap: 9px;
+}
+
+.overlayMetric {
+  display: grid;
+  gap: 7px;
+}
+
+.overlayMetricLabel {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  color: #cdd6e6;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.overlayLight .overlayMetricLabel {
+  color: #384255;
+}
+
+.overlayMetricLabel strong {
+  color: var(--preset-color, #9d7cff);
+  white-space: nowrap;
+}
+
+.overlayProgressBar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.overlayLight .overlayProgressBar {
+  background: rgba(15, 22, 34, 0.12);
+}
+
+.overlayProgressBar span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--preset-color, #9d7cff), #bd92ff);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--preset-color, #9d7cff) 60%, transparent);
+  transition: width 420ms var(--motion-ease);
+}
+
+.overlayCircle {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(10, 15, 24, 0.96) 56%, transparent 58%),
+    conic-gradient(var(--preset-color, #9d7cff) var(--rate), rgba(255, 255, 255, 0.12) 0);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 900;
+  transition: --rate 420ms var(--motion-ease);
+}
+
+.overlayLight .overlayCircle {
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.98) 56%, transparent 58%),
+    conic-gradient(var(--preset-color, #9d7cff) var(--rate), rgba(15, 22, 34, 0.14) 0);
+  color: #151b27;
+}
+
+.compactCircle {
+  width: 42px;
+  height: 42px;
+  justify-self: end;
+  font-size: 0.78rem;
+}
+
+.overlaySettingsScreen .screenTitle {
+  align-items: center;
+}
+
+.overlaySettingsActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.switchRow {
+  display: flex !important;
+  min-height: 44px;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.switchRow input {
+  width: 22px;
+  height: 22px;
+  accent-color: #8f4cff;
+}
+
+.switchRow.locked {
+  color: #9aa7b8;
+}
+
+.overlaySelectedGames {
+  display: grid;
+  gap: 8px;
+}
+
+.overlaySelectedGame {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.055);
+  padding: 8px;
+}
+
+.overlayAddGameRow {
+  display: grid;
+  gap: 8px;
+}
+
+.primaryButton:disabled,
+.formPanel select:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.settingsInfoRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #c5cedc;
+}
+
+.settingsInfoRow:first-child {
+  border-top: 0;
+}
+
+.settingsInfoRow strong {
+  color: #f5f7ff;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.wide {
+  width: 100%;
+}
+
+.emptyState {
+  padding: 18px 12px;
+  color: #9aa7b8;
+  text-align: center;
+}
+
+.bottomNav {
+  position: fixed;
+  right: auto;
+  bottom: 0;
+  left: 50%;
+  z-index: 20;
+  display: grid;
+  width: min(100%, 720px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  min-height: 96px;
+  padding: 12px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(13, 20, 31, 0.78), rgba(5, 10, 18, 0.98)),
+    rgba(8, 14, 23, 0.96);
+  backdrop-filter: blur(18px);
+  transform: translateX(-50%);
+}
+
+.bottomNav button {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  min-height: 66px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #9aa7b8;
+  font-size: 0.74rem;
+  font-weight: 800;
+  transition:
+    color 180ms var(--motion-ease),
+    transform 180ms var(--motion-ease);
+}
+
+.bottomNav button:focus-visible,
+.fab:focus-visible {
+  outline: 2px solid rgba(169, 112, 255, 0.78);
+  outline-offset: -2px;
+}
+
+.bottomNav button span {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.bottomNav button.active {
+  color: #a970ff;
+  transform: translateY(-2px);
+}
+
+.navActionSlot {
+  display: block;
+  min-height: 66px;
+}
+
+.fab {
+  position: fixed;
+  z-index: 21;
+  bottom: 18px;
+  left: 50%;
+  display: grid;
+  width: clamp(58px, 15vw, 68px);
+  height: clamp(58px, 15vw, 68px);
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #9a5cff, #6b2bd7);
+  color: transparent;
+  font-size: 0;
+  line-height: 1;
+  transform: translateX(-50%);
+  box-shadow:
+    0 18px 36px rgba(116, 55, 239, 0.46),
+    0 0 34px rgba(143, 76, 255, 0.32);
+}
+
+.fab::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 3px;
+  border-radius: 999px;
+  background: #fff;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.fab::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 30px;
+  border-radius: 999px;
+  background: #fff;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.profileCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(143, 76, 255, 0.3), transparent 10rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)),
+    rgba(20, 29, 41, 0.94);
+  padding: 16px;
+}
+
+.profileAvatar {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #9a5cff, #1f95a0);
+  color: #fff;
+  font-weight: 950;
+}
+
+.profileCard h1,
+.profileCard p {
+  margin: 0;
+}
+
+.profileCard h1 {
+  margin-bottom: 6px;
+  font-size: 1.2rem;
+}
+
+.profileCard p:not(.sectionLabel),
+.infoText {
+  color: #c5cedc;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.infoTile {
+  display: grid;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  background: rgba(20, 29, 41, 0.92);
+  padding: 12px;
+}
+
+.infoTile small {
+  color: #9aa7b8;
+}
+
+.infoScreen {
+  gap: 10px;
+}
+
+.infoScreen .screenTitle {
+  order: 0;
+}
+
+.infoScreen .loopitHero {
+  order: 1;
+}
+
+.infoScreen .creatorCard {
+  order: 2;
+}
+
+.infoScreen .streamCard {
+  order: 3;
+}
+
+.infoScreen .snsLinkGrid {
+  order: 4;
+}
+
+.infoScreen .formPanel {
+  order: 5;
+}
+
+.loopitHero,
+.creatorCard,
+.streamCard,
+.snsLink {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(169, 112, 255, 0.22), transparent 9rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03)),
+    rgba(20, 29, 41, 0.94);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+}
+
+.loopitHero {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.loopitHero::after {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  color: rgba(199, 182, 255, 0.52);
+  content: "✦";
+  font-size: 2rem;
+}
+
+.loopitHero h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.loopitHero span {
+  display: block;
+  color: #a970ff;
+  font-weight: 900;
+  margin-top: 4px;
+}
+
+.loopitHero p:not(.sectionLabel) {
+  margin: 10px 0 0;
+  color: #dce4f1;
+  font-weight: 800;
+}
+
+.creatorCard {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+}
+
+.creatorIcon {
+  width: 92px;
+  height: 92px;
+  border: 2px solid rgba(199, 182, 255, 0.76);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.24),
+    0 0 0 5px rgba(169, 112, 255, 0.12);
+}
+
+.creatorText {
+  min-width: 0;
+}
+
+.creatorText h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.creatorText strong,
+.creatorText > span {
+  display: block;
+}
+
+.creatorText strong {
+  color: #d8dde9;
+}
+
+.creatorText > span {
+  color: #a970ff;
+  font-size: 0.86rem;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+.creatorText p:not(.sectionLabel) {
+  margin: 8px 0 0;
+  color: #c5cedc;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.creatorTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.creatorTags span {
+  border-radius: 999px;
+  background: rgba(169, 112, 255, 0.15);
+  color: #c9a8ff;
+  font-size: 0.73rem;
+  font-weight: 900;
+  padding: 5px 8px;
+}
+
+.snsLinkGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.snsLink {
+  display: grid;
+  gap: 4px;
+  min-height: 70px;
+  padding: 10px;
+  color: #f5f7ff;
+  text-decoration: none;
+}
+
+.snsLink strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.snsLink span {
+  color: #aab4c5;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.snsLink.featured {
+  border-color: rgba(169, 112, 255, 0.34);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(255, 184, 230, 0.26), transparent 7rem),
+    linear-gradient(135deg, rgba(143, 76, 255, 0.24), rgba(31, 149, 160, 0.1)),
+    rgba(20, 29, 41, 0.96);
+}
+
+.streamCard {
+  padding: 14px;
+}
+
+.streamCard h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.streamCard p {
+  margin: 8px 0 12px;
+  color: #c5cedc;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.linkButton {
+  display: grid;
+  min-height: 42px;
+  place-items: center;
+  text-decoration: none;
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 112px;
+  left: 16px;
+  z-index: 60;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  background: #172131;
+  color: #fff;
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.46);
+  animation: toastIn 220ms var(--motion-ease);
+}
+
+.toast button {
+  border: 0;
+  background: transparent;
+  color: #a970ff;
+  font-weight: 900;
+}
+
+.completionEffectLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.completionSpark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c69bff;
+  box-shadow:
+    0 0 0 0 rgba(169, 112, 255, 0.42),
+    0 0 18px rgba(169, 112, 255, 0.85);
+  transform: translate(-50%, -50%);
+  animation: completionSpark 820ms var(--motion-ease) forwards;
+}
+
+.completionSpark::before,
+.completionSpark::after {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+  opacity: 0.9;
+}
+
+.completionSpark::before {
+  left: -13px;
+  top: -8px;
+  animation: sparkDotA 820ms var(--motion-ease) forwards;
+}
+
+.completionSpark::after {
+  right: -12px;
+  bottom: -9px;
+  animation: sparkDotB 820ms var(--motion-ease) forwards;
+}
+
+body.lightTheme {
+  background:
+    radial-gradient(circle at 52% -10%, rgba(143, 76, 255, 0.18), transparent 28rem),
+    radial-gradient(circle at 0% 20%, rgba(72, 144, 214, 0.12), transparent 22rem),
+    linear-gradient(160deg, #f7f9ff 0%, #edf2fb 52%, #e7ecf6 100%);
+  color: #172033;
+}
+
+body.lightTheme .phoneShell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 252, 0.98)),
+    #f7f9fe;
+  color: #172033;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body.lightTheme .phoneShell::before {
+  background:
+    radial-gradient(circle at 50% 3%, rgba(143, 76, 255, 0.15), transparent 17rem),
+    linear-gradient(90deg, rgba(40, 53, 76, 0.03), transparent 30%, transparent 70%, rgba(40, 53, 76, 0.04));
+}
+
+body.lightTheme .appHeader,
+body.lightTheme .bottomNav {
+  border-color: rgba(31, 41, 55, 0.1);
+}
+
+body.lightTheme .bottomNav {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(245, 248, 253, 0.96)),
+    rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 -18px 40px rgba(75, 85, 99, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+body.lightTheme .bottomNav button {
+  color: #778296;
+}
+
+body.lightTheme .bottomNav button.active {
+  color: #8f4cff;
+}
+
+body.lightTheme .bottomNav button span {
+  color: inherit;
+}
+
+body.lightTheme .fab {
+  background: linear-gradient(180deg, #9a5cff, #6f32df);
+  box-shadow:
+    0 16px 34px rgba(116, 55, 239, 0.34),
+    0 0 28px rgba(143, 76, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+body.lightTheme .titleButton,
+body.lightTheme .navIcon,
+body.lightTheme .homeTaskDetailButton,
+body.lightTheme .homeTaskRow,
+body.lightTheme .taskCard,
+body.lightTheme .settingsListItem > span {
+  color: #172033;
+}
+
+body.lightTheme .summaryCard,
+body.lightTheme .taskCard,
+body.lightTheme .panel,
+body.lightTheme .formPanel,
+body.lightTheme .completedBox,
+body.lightTheme .presetRow,
+body.lightTheme .emptyState,
+body.lightTheme .detailGroup,
+body.lightTheme .gameAccordion,
+body.lightTheme .homeTaskRow,
+body.lightTheme .homeCompletedBox,
+body.lightTheme .infoTile,
+body.lightTheme .profileCard {
+  border-color: rgba(31, 41, 55, 0.1);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(246, 248, 253, 0.82)),
+    rgba(255, 255, 255, 0.82);
+}
+
+body.lightTheme .segmented {
+  border-color: rgba(31, 41, 55, 0.1);
+  background: rgba(31, 41, 55, 0.05);
+}
+
+body.lightTheme .segmented button {
+  color: #647084;
+}
+
+body.lightTheme .segmented button.active {
+  color: #fff;
+}
+
+body.lightTheme .summaryCard small,
+body.lightTheme .taskMain small,
+body.lightTheme .doneItem small,
+body.lightTheme .muted,
+body.lightTheme .detailTop small,
+body.lightTheme .panelHeader small,
+body.lightTheme .sectionLabel,
+body.lightTheme .toggleField small,
+body.lightTheme .homeTaskDetailButton small,
+body.lightTheme .profileCard p:not(.sectionLabel),
+body.lightTheme .infoText {
+  color: #657286;
+}
+
+body.lightTheme .gameProgressText strong,
+body.lightTheme .modalHeader h2,
+body.lightTheme .settingsBlock > strong,
+body.lightTheme .settingsInfoRow strong,
+body.lightTheme .taskDetailBody h3,
+body.lightTheme .screenTitle h1 {
+  color: #172033;
+}
+
+body.lightTheme .shieldIcon {
+  border-color: #7d8797;
+  color: #5b6678;
+}
+
+body.lightTheme .gameIcon {
+  border-color: rgba(31, 41, 55, 0.08);
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.52), transparent 0.58rem),
+    linear-gradient(145deg, color-mix(in srgb, var(--game-color) 34%, #ffffff), color-mix(in srgb, var(--game-color) 55%, #dce8ff));
+  color: #273247;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 8px 18px rgba(75, 85, 99, 0.12);
+}
+
+body.lightTheme .progressRing,
+body.lightTheme .miniProgressRing {
+  background:
+    radial-gradient(circle, #f8fafc 58%, transparent 59%),
+    conic-gradient(#8f4cff var(--rate), rgba(31, 41, 55, 0.13) 0);
+  color: #172033;
+}
+
+body.lightTheme .homeDoneRow,
+body.lightTheme .doneButtonItem {
+  color: #5d6879;
+}
+
+body.lightTheme .formPanel input,
+body.lightTheme .formPanel select,
+body.lightTheme .formPanel textarea {
+  border-color: rgba(31, 41, 55, 0.13);
+  background: rgba(255, 255, 255, 0.82);
+  color: #172033;
+}
+
+body.lightTheme .iconButton,
+body.lightTheme .ghostButton {
+  background: rgba(31, 41, 55, 0.07);
+  color: #172033;
+}
+
+body.lightTheme .toast {
+  border-color: rgba(31, 41, 55, 0.12);
+  background: #ffffff;
+  color: #172033;
+}
+
+body.lightTheme {
+  background:
+    radial-gradient(circle at 14% 16%, rgba(255, 214, 245, 0.68), transparent 11rem),
+    radial-gradient(circle at 86% 7%, rgba(184, 215, 255, 0.58), transparent 13rem),
+    radial-gradient(circle at 78% 76%, rgba(199, 182, 255, 0.42), transparent 16rem),
+    linear-gradient(160deg, #f7f2ff 0%, #fbf8ff 50%, #f4f9ff 100%);
+  color: #5f5a77;
+}
+
+body.lightTheme::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(circle at 18% 24%, rgba(165, 140, 255, 0.22) 0 2px, transparent 3px),
+    radial-gradient(circle at 64% 18%, rgba(255, 184, 230, 0.26) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 34% 72%, rgba(184, 215, 255, 0.28) 0 18px, transparent 19px),
+    radial-gradient(ellipse at 38% 72%, rgba(184, 215, 255, 0.24) 0 22px, transparent 23px),
+    radial-gradient(circle at 86% 46%, rgba(165, 140, 255, 0.16) 0 18px, transparent 19px);
+  opacity: 0.55;
+}
+
+body.lightTheme .phoneShell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(251, 248, 255, 0.94)),
+    #fbf8ff;
+  color: #5f5a77;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(233, 223, 255, 0.5);
+}
+
+body.lightTheme .phoneShell::before {
+  background:
+    radial-gradient(circle at 18% 5%, rgba(255, 214, 245, 0.34), transparent 11rem),
+    radial-gradient(circle at 72% 0%, rgba(199, 182, 255, 0.28), transparent 12rem),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.42), transparent 34%, transparent 70%, rgba(255, 214, 245, 0.22));
+}
+
+body.lightTheme .appHeader {
+  border-bottom-color: #e9dfff;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(16px);
+}
+
+body.lightTheme .titleButton,
+body.lightTheme .navIcon,
+body.lightTheme .homeTaskDetailButton,
+body.lightTheme .homeTaskRow,
+body.lightTheme .taskCard,
+body.lightTheme .settingsListItem > span,
+body.lightTheme .screenTitle h1,
+body.lightTheme .gameProgressText strong,
+body.lightTheme .modalHeader h2,
+body.lightTheme .settingsBlock > strong,
+body.lightTheme .settingsInfoRow strong,
+body.lightTheme .taskDetailBody h3 {
+  color: #5f5a77;
+}
+
+body.lightTheme .summaryCard,
+body.lightTheme .taskCard,
+body.lightTheme .panel,
+body.lightTheme .formPanel,
+body.lightTheme .completedBox,
+body.lightTheme .presetRow,
+body.lightTheme .emptyState,
+body.lightTheme .detailGroup,
+body.lightTheme .gameAccordion,
+body.lightTheme .homeTaskRow,
+body.lightTheme .homeCompletedBox,
+body.lightTheme .infoTile,
+body.lightTheme .profileCard {
+  border-color: #e9dfff;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 12px 30px rgba(165, 140, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+body.lightTheme .segmented {
+  border-color: #e9dfff;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+body.lightTheme .segmented button {
+  border-radius: 999px;
+  color: #7a7196;
+}
+
+body.lightTheme .segmented button.active {
+  background: linear-gradient(135deg, #c7b6ff, #ffb8e6);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(255, 184, 230, 0.28);
+}
+
+body.lightTheme .summaryCard small,
+body.lightTheme .taskMain small,
+body.lightTheme .doneItem small,
+body.lightTheme .muted,
+body.lightTheme .detailTop small,
+body.lightTheme .panelHeader small,
+body.lightTheme .sectionLabel,
+body.lightTheme .toggleField small,
+body.lightTheme .homeTaskDetailButton small,
+body.lightTheme .profileCard p:not(.sectionLabel),
+body.lightTheme .infoText,
+body.lightTheme .homeDoneRow,
+body.lightTheme .doneButtonItem {
+  color: #7a7196;
+}
+
+body.lightTheme .progressRing,
+body.lightTheme .miniProgressRing {
+  background:
+    radial-gradient(circle, #ffffff 58%, transparent 59%),
+    conic-gradient(#a58cff var(--rate), rgba(233, 223, 255, 0.92) 0);
+  color: #5f5a77;
+  box-shadow: 0 8px 18px rgba(199, 182, 255, 0.18);
+}
+
+body.lightTheme .shieldIcon {
+  border-color: #c7b6ff;
+  color: #a58cff;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+body.lightTheme .allDoneMessage {
+  border-color: #d8ccff;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 214, 245, 0.42)),
+    #ffffff;
+  color: #5f5a77;
+  box-shadow: 0 10px 24px rgba(165, 140, 255, 0.14);
+}
+
+body.lightTheme .gameIcon {
+  border-color: #e9dfff;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.7), transparent 0.6rem),
+    linear-gradient(145deg, #c7b6ff 0%, color-mix(in srgb, var(--game-color) 32%, #b8d7ff) 48%, #ffb8e6 100%);
+  color: #5f5a77;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 10px 22px rgba(199, 182, 255, 0.22);
+}
+
+body.lightTheme .checkOrb {
+  border-color: #c7b6ff !important;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+body.lightTheme .homeTaskRow.celebrating .checkOrb,
+body.lightTheme .homeTaskRow.leaving .checkOrb,
+body.lightTheme .doneCheckOrb {
+  background: linear-gradient(135deg, #c7b6ff, #ffb8e6);
+  box-shadow:
+    0 0 0 6px rgba(255, 184, 230, 0.18),
+    0 0 18px rgba(165, 140, 255, 0.44);
+}
+
+body.lightTheme .homeTaskRow.celebrating .homeTaskCheckButton::before {
+  background: #ffb8e6;
+  box-shadow:
+    -16px -9px 0 -2px rgba(126, 207, 255, 0.88),
+    15px 8px 0 -2px rgba(199, 182, 255, 0.92),
+    0 0 18px rgba(255, 184, 230, 0.6);
+}
+
+body.lightTheme .formPanel input,
+body.lightTheme .formPanel select,
+body.lightTheme .formPanel textarea {
+  border-color: #e9dfff;
+  background: rgba(255, 255, 255, 0.84);
+  color: #5f5a77;
+}
+
+body.lightTheme .iconButton,
+body.lightTheme .ghostButton {
+  background: rgba(255, 255, 255, 0.68);
+  color: #5f5a77;
+}
+
+body.lightTheme .primaryButton,
+body.lightTheme .fab {
+  background: linear-gradient(135deg, #c7b6ff, #ffb8e6);
+  color: #fff;
+  box-shadow:
+    0 16px 32px rgba(255, 184, 230, 0.26),
+    0 0 28px rgba(165, 140, 255, 0.18);
+}
+
+body.lightTheme .bottomNav {
+  border-top-color: #e9dfff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(251, 248, 255, 0.96)),
+    rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 -16px 36px rgba(199, 182, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body.lightTheme .bottomNav button {
+  color: #7a7196;
+}
+
+body.lightTheme .bottomNav button.active,
+body.lightTheme .textButton,
+body.lightTheme .gameHeaderText small,
+body.lightTheme .homeCompletedBox summary,
+body.lightTheme .changelogEntry span {
+  color: #a58cff;
+}
+
+body.lightTheme .toast {
+  border-color: #e9dfff;
+  background: rgba(255, 255, 255, 0.94);
+  color: #5f5a77;
+  box-shadow: 0 18px 60px rgba(165, 140, 255, 0.22);
+}
+
+body.lightTheme .onboardingHero,
+body.lightTheme .onboardingPanel,
+body.lightTheme .onboardingActions {
+  border-color: #e9dfff;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 184, 230, 0.28), transparent 14rem),
+    rgba(255, 255, 255, 0.82);
+  box-shadow: 0 16px 36px rgba(165, 140, 255, 0.13);
+}
+
+body.lightTheme .onboardingHero p:not(.sectionLabel),
+body.lightTheme .onboardingNote,
+body.lightTheme .starterPresetCard small,
+body.lightTheme .onboardingActions > span {
+  color: #7a7196;
+}
+
+body.lightTheme .starterPresetCard {
+  border-color: #e9dfff;
+  background: rgba(255, 255, 255, 0.78);
+  color: #5f5a77;
+}
+
+body.lightTheme .starterPresetCard.selected {
+  border-color: #c7b6ff;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(255, 184, 230, 0.34), transparent 8rem),
+    rgba(247, 242, 255, 0.92);
+}
+
+body.lightTheme .confirmDialog {
+  border-color: #e9dfff;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 184, 230, 0.26), transparent 15rem),
+    rgba(255, 255, 255, 0.94);
+  color: #5f5a77;
+}
+
+body.lightTheme .confirmDialog p,
+body.lightTheme .backupMetaGrid {
+  color: #7a7196;
+}
+
+body.lightTheme .backupMetaGrid {
+  background: rgba(247, 242, 255, 0.78);
+}
+
+body.lightTheme .backupMetaGrid strong,
+body.lightTheme .settingsBlock > strong {
+  color: #5f5a77;
+}
+
+body.lightTheme .taskModal {
+  border-color: #e9dfff;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 214, 245, 0.5), transparent 16rem),
+    linear-gradient(180deg, #ffffff, #fbf8ff);
+  color: #5f5a77;
+}
+
+body.lightTheme .loopitHero,
+body.lightTheme .creatorCard,
+body.lightTheme .streamCard,
+body.lightTheme .snsLink {
+  border-color: #e9dfff;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(255, 214, 245, 0.52), transparent 9rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(251, 248, 255, 0.84));
+  box-shadow:
+    0 14px 32px rgba(165, 140, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+body.lightTheme .loopitHero h1,
+body.lightTheme .creatorText h2,
+body.lightTheme .snsLink strong,
+body.lightTheme .streamCard h2 {
+  color: #5f5a77;
+}
+
+body.lightTheme .loopitHero span,
+body.lightTheme .creatorText > span {
+  color: #a58cff;
+}
+
+body.lightTheme .loopitHero p:not(.sectionLabel),
+body.lightTheme .creatorText strong,
+body.lightTheme .creatorText p:not(.sectionLabel),
+body.lightTheme .snsLink span,
+body.lightTheme .streamCard p {
+  color: #7a7196;
+}
+
+body.lightTheme .creatorIcon {
+  border-color: #c7b6ff;
+  box-shadow:
+    0 12px 26px rgba(165, 140, 255, 0.18),
+    0 0 0 5px rgba(255, 214, 245, 0.48);
+}
+
+body.lightTheme .creatorTags span {
+  background: rgba(199, 182, 255, 0.24);
+  color: #7a64dc;
+}
+
+body.lightTheme .snsLink.featured {
+  border-color: #d8ccff;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(255, 184, 230, 0.42), transparent 7rem),
+    linear-gradient(135deg, rgba(199, 182, 255, 0.38), rgba(255, 255, 255, 0.86));
+}
+
+.overlayLight {
+  color: #5f5a77;
+}
+
+.overlayLight .overlayWidget {
+  border-color: #e9dfff;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 214, 245, 0.52), transparent 11rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(251, 248, 255, 0.88));
+  color: #5f5a77;
+  box-shadow: 0 16px 36px rgba(165, 140, 255, 0.14);
+}
+
+.overlayLight .overlayWidgetHeader p,
+.overlayLight .overlayMetricLabel {
+  color: #7a7196;
+}
+
+.overlayLight .overlayProgressBar {
+  background: rgba(233, 223, 255, 0.86);
+}
+
+.overlayLight .overlayProgressBar span {
+  background: linear-gradient(90deg, #a58cff, #ffb8e6);
+}
+
+.overlayLight .overlayCircle {
+  background:
+    radial-gradient(circle at center, #ffffff 56%, transparent 58%),
+    conic-gradient(#a58cff var(--rate), rgba(233, 223, 255, 0.9) 0);
+  color: #5f5a77;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 200ms var(--motion-ease);
+}
+
+.confirmBackdrop {
+  align-items: center;
+  padding: 18px;
+}
+
+.taskModal {
+  width: min(100%, 720px);
+  max-height: min(86vh, 720px);
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px 18px 0 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(143, 76, 255, 0.2), transparent 18rem),
+    linear-gradient(180deg, #172132, #0b111b);
+  box-shadow: 0 -24px 80px rgba(0, 0, 0, 0.46);
+  animation: modalIn 230ms var(--motion-ease);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 4px;
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.modalForm {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 16px 18px;
+}
+
+.modalActions {
+  justify-content: flex-end;
+}
+
+.compact main {
+  padding-right: 12px;
+  padding-left: 12px;
+}
+
+.compact .taskCard,
+.compact .formPanel {
+  padding: 8px;
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes taskRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes taskCompleteOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  32% {
+    opacity: 1;
+    transform: translateX(0) scale(0.995);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20px) scale(0.985);
+  }
+}
+
+@keyframes checkComplete {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(0.85);
+  }
+  72% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes completionSpark {
+  0% {
+    opacity: 0;
+    box-shadow:
+      0 0 0 0 rgba(169, 112, 255, 0.38),
+      0 0 0 rgba(169, 112, 255, 0);
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+    box-shadow:
+      0 0 0 12px rgba(169, 112, 255, 0.13),
+      0 0 18px rgba(169, 112, 255, 0.72);
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    box-shadow:
+      0 0 0 22px rgba(169, 112, 255, 0),
+      0 0 20px rgba(169, 112, 255, 0);
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+}
+
+@keyframes inlineCompletionSpark {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes sparkDotA {
+  from {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-10px, -10px) scale(0.4);
+  }
+}
+
+@keyframes sparkDotB {
+  from {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(11px, 9px) scale(0.4);
+  }
+}
+
+@keyframes accordionBodyIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (min-width: 760px) {
+  .app {
+    padding: 0;
+  }
+
+  .phoneShell {
+    min-height: 100vh;
+  }
+}
+
+@media (max-width: 380px) {
+  .app {
+    padding: 0;
+  }
+
+  main {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+}
